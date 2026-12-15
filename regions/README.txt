@@ -14,3 +14,6 @@ kma-260930.json
 © 기상청, 단기예보 조회서비스 행정구역별 위경도(2026-09-30) 가공. 공공누리 제1유형, 제3자 권리 포함(저작권 표시).
 https://www.data.go.kr/data/15084084/openapi.do
 각 행은 [시도, 시군구, 읍면동, 위도, 경도]입니다. 지역을 고를 때 쓰는 대표 위치입니다. 예보 자체는 MET Norway에서 조회합니다.
+
+osm-261214와 같은 출처의 행정구역 경계 대조 목록 siteRegionReview.json
+© OpenStreetMap contributors, ODbL 1.0. 앱에서 주소 자동 적용을 보류할 때만 사용합니다.
