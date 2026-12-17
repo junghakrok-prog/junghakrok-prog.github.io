@@ -18,7 +18,17 @@ grass    | Leafy Grass       | 2.0 m | https://polyhaven.com/a/leafy_grass
 작품 페이지 주소의 마지막 항목이 아래 id이며 map은 diff, nor_gl, rough입니다.
 https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/{id}/{id}_{map}_2k.jpg
 
-앱용 가공본은 1024 × 1024와 2048 × 2048 WebP입니다.
+앱이 받는 것은 경량 디테일 텍스처 512 × 512 JPG 7장(512/)뿐입니다. 2048 × 2048 WebP(2048/)는 앱이 받지 않고, 512 장을 다시 만들 때(scripts/gen-ground-detail-512.mjs)의 원본으로만 둡니다. 1024 판은 2026-12-18 에 지웠습니다.
 color 파일에는 sRGB 색상이 들어 있습니다.
 surface 파일은 색상 변환 없이 읽습니다. R과 G는 OpenGL 접선 공간 법선 X와 Y를 0~1 범위에 담고 B는 거칠기입니다.
 자갈의 원본 법선 R과 G는 중립값 편향을 보정하기 위해 sRGB 역변환을 거쳤습니다.
+
+근경 150m 바닥 디테일 질감 7종 (public/ground-pbr/512/*.jpg, 512 × 512 JPG 4:4:4, scripts/gen-ground-detail-512.mjs 생성)
+- 원본 항공사진의 색·배치는 그대로 두고 밝기 결과 미세 법선 음영만 빌려 얹는 주기적 고역통과 디테일 맵입니다(R=고역통과 밝기 결 중립 128, G/B=영평균 접선 법선 X/Y 중립 128).
+- asphalt.jpg  | 아스팔트      | 2.3 m | Poly Haven Asphalt Floor (CC0 1.0 Universal) 고역통과 가공 및 법선 편향 영점 보정
+- concrete.jpg | 마당 콘크리트 | 2.4 m | Poly Haven Concrete Floor 01 (CC0 1.0 Universal) 비질·흙손 마당 결 고역통과 가공
+- soil.jpg     | 흙            | 2.2 m | Poly Haven Dirt (CC0 1.0 Universal) 고역통과 가공
+- gravel.jpg   | 자갈          | 2.8 m | Poly Haven Gravel Ground 01 (CC0 1.0 Universal) 고역통과 가공
+- grass.jpg    | 잔디/풀       | 2.0 m | Poly Haven Leafy Grass (CC0 1.0 Universal) 고역통과 가공
+- paddy.jpg    | 논            | 2.4 m | Poly Haven Dirt + Leafy Grass (CC0 1.0) 기반 한국 이앙기 표준 조간 0.30m(8열) 절차적 합성 (㈜네오판넬 자체 생성, 상업 이용 제한 없음 · CC0 호환)
+- furrow.jpg   | 밭 이랑       | 3.0 m | Poly Haven Dirt + Gravel Ground 01 (CC0 1.0) 기반 한국 밭 표준 이랑 0.75m(4열) 두둑·고랑 절차적 합성 (㈜네오판넬 자체 생성, 상업 이용 제한 없음 · CC0 호환)
