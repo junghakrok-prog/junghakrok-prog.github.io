@@ -32,3 +32,8 @@ surface 파일은 색상 변환 없이 읽습니다. R과 G는 OpenGL 접선 공
 - grass.jpg    | 잔디/풀       | 2.0 m | Poly Haven Leafy Grass (CC0 1.0 Universal) 고역통과 가공
 - paddy.jpg    | 논            | 2.4 m | Poly Haven Dirt + Leafy Grass (CC0 1.0) 기반 한국 이앙기 표준 조간 0.30m(8열) 절차적 합성 (㈜네오판넬 자체 생성, 상업 이용 제한 없음 · CC0 호환)
 - furrow.jpg   | 밭 이랑       | 3.0 m | Poly Haven Dirt + Gravel Ground 01 (CC0 1.0) 기반 한국 밭 표준 이랑 0.75m(4열) 두둑·고랑 절차적 합성 (㈜네오판넬 자체 생성, 상업 이용 제한 없음 · CC0 호환)
+
+옵션 농지 근경 사진 재질 (512px, 전체 7종은 기존 그대로):
+- farmfurrow.jpg | 실제 밭고랑 | 2.1 m | Poly Haven Farm Furrows (Amal Kumar, CC0 1.0) 사진 고역통과, 법선 90도 회전 및 편향 보정: https://polyhaven.com/a/farm_furrows
+- residue.jpg | 건조 식물 섬유질 | 2.0 m | Poly Haven Withered Grass (Charlotte Baglioni, CC0 1.0) 사진 고역통과 및 법선 편향 보정: https://polyhaven.com/a/withered_grass
+두 농지 재질의 재현: scripts/gen-ground-farm-materials.mjs, 공식 1K Diffuse/Normal GL JPG. 지목 전·답과 원본 사진의 건조한 표면 및 이랑 근거가 있을 때만 참고 질감을 혼합한다. 수확 시점·볏짚 판정이 아니며, 비농지와 저메모리 기기는 기존 재질을 사용한다.
