@@ -40,7 +40,7 @@
     <meta name="twitter:title" content="네오 - 3D 자동견적" />
     <meta name="twitter:description" content="샌드위치패널 자재비 즉시 견적 + 3D 시뮬레이터." />
     <meta name="twitter:image" content="https://junghakrok-prog.github.io/icons/icon-512.png" />
-    <script type="module" crossorigin src="./assets/index-Daf08w81.js"></script>
+    <script type="module" crossorigin src="./assets/index-D6A0idLF.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-react-C6WxKkic.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-firebase-CXRkFnUI.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-three-C1iUs7XJ.js">
@@ -48,5 +48,33 @@
   <script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
   <body>
     <div id="root"></div>
+    <!-- 사파리 계열에서 화면 다시 그리기 통로가 끊기면 새로 연다. 앱 코드보다 먼저 있어야 한다. 까닭과 검사는 scripts/screen-wake.test.mjs -->
+    <script id="neo-wake">
+      (function (w) {
+        if (w.setImmediate || !w.MessageChannel || !('GestureEvent' in w)) return;
+        var jobs = [], port, timer = 0, miss = 0, wait = 0, at = 0;
+        function open() {
+          var c = new w.MessageChannel();
+          // 부른 것마다 제때 답이 온 통로만 성한 것으로 센다(앞서 부른 것의 늦은 답에 속지 않게).
+          c.port1.onmessage = function () { if (port === c.port2 && !--wait && Date.now() - at < 200) miss = 0; run(); };
+          port = c.port2; wait = 0;
+        }
+        // 새 통로도 세 번 이어서 답이 없으면 더 열지 않고 시계로만 부른다.
+        function late() { timer = 0; if (++miss < 3) { open(); } else { port = null; } run(); }
+        function call() {
+          if (port) { wait++; at = Date.now(); port.postMessage(0); }
+          // 바빠서 늦은 답은 먼저 받도록 한 번 더 양보한 뒤에 끊긴 것으로 본다.
+          if (!timer) timer = w.setTimeout(port ? function () { timer = w.setTimeout(late, 0); } : function () { timer = 0; run(); }, port ? 200 : 0);
+        }
+        function run() {
+          w.clearTimeout(timer); timer = 0;
+          var job = jobs.shift();
+          if (jobs.length) call();
+          if (job) job();
+        }
+        open();
+        w.setImmediate = function (job) { jobs.push(job); if (jobs.length === 1 || !timer) call(); };
+      })(window);
+    </script>
   </body>
 </html>
